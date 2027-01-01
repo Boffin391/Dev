@@ -3,8 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <script>
-      // Device tier: browsers don't expose the device model or GPU, so we read
-      // capability signals instead (memory, cores, blur support, screen, motion).
       (function () {
         var root = document.documentElement;
         var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1571,10 +1569,6 @@ html[data-theme="dark"] .theme-toggle .ico-moon { display: none; }</style>
             setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 300);
         };
 
-        // ---------- Tabs (Care Guide + Policies) ----------
-        // One shared switcher for both tab groups — the old version had two
-        // near-identical functions (switchGuideTab / openLegalTab) doing the
-        // same show/hide dance with slightly different class names.
         window.switchTab = (evt, targetId) => {
             document.querySelectorAll('.tab-panel').forEach(p => { p.classList.remove('is-active'); p.classList.add('hidden'); });
             document.querySelectorAll('.ledger-tab').forEach(b => b.classList.remove('is-active'));
@@ -1584,8 +1578,6 @@ html[data-theme="dark"] .theme-toggle .ico-moon { display: none; }</style>
             evt.currentTarget.classList.add('is-active');
         };
 
-        // ---------- Paw trail: each print is one element that fades on the compositor ----------
-        // Transform + opacity only (WAAPI): no full-screen canvas, no per-frame JS.
         (() => {
             const D = window.DEVICE;
             if (D.reduce || D.tier === 'low') return;
@@ -1722,9 +1714,6 @@ html[data-theme="dark"] .theme-toggle .ico-moon { display: none; }</style>
             try { localStorage.setItem('classdogs_theme', next); } catch (e) {}
         };
 
-        // ---------- Bootstrap ----------
-        // Clicking the logo 5x (GOOGLE_CLOUD_CONFIG.logoClickCountTrigger)
-        // reveals the hidden Admin nav link — same mechanism as before.
         window.handleLogoClick = () => {
             if (++window.logoClicks >= GOOGLE_CLOUD_CONFIG.logoClickCountTrigger) {
                 document.getElementById('nav-admin-btn').classList.remove('hidden');
